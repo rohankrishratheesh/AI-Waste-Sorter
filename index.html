@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Waste Sorter</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>♻️ AI Waste Sorter</h1>
+
+    <div class="button-group">
+      <button id="cameraBtn" class="active">Camera Mode</button>
+      <button id="uploadBtn">Upload Mode</button>
+    </div>
+
+    <!-- Camera section -->
+    <section id="cameraSection">
+      <div id="cameraCanvasContainer" class="media-box">
+        <div class="placeholder">Starting camera…</div>
+      </div>
+      <div id="cameraPredictions" class="predictions"></div>
+    </section>
+
+    <!-- Upload section -->
+    <section id="uploadSection" style="display:none;">
+      <label for="fileInput" class="upload-label">📁 Click or Drag to Upload</label>
+      <input type="file" id="fileInput" accept="image/*" hidden />
+      <div id="uploadPreviewContainer" class="media-box">
+        <div id="uploadPlaceholder" class="placeholder">No image selected</div>
+        <img id="uploadedImage" alt="Uploaded preview" style="display:none;" />
+      </div>
+      <div id="uploadPredictions" class="predictions"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
