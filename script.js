@@ -70,9 +70,43 @@ async function loop() {
 async function predictFromElement(el, outDiv) {
   const preds = await model.predict(el);
   preds.sort((a, b) => b.probability - a.probability);
-  outDiv.innerHTML = preds
-    .map(p => `${p.className}: ${(p.probability * 100).toFixed(2)}%`)
-    .join("<br/>");
+  const highest = preds[0];
+
+  outDiv.innerHTML = "";
+
+  // Show all predictions, highlight highest
+  preds.forEach(p => {
+    const prob = (p.probability * 100).toFixed(2);
+    const div = document.createElement("div");
+
+    if (p.className === highest.className) {
+      div.innerHTML = `<b style="color:green">${p.className}: ${prob}%</b>`;
+    } else {
+      div.innerText = `${p.className}: ${prob}%`;
+    }
+
+    outDiv.appendChild(div);
+  });
+
+  // Icon mapping
+  const icons = {
+    "Compost": "🌱",
+    "Recycle": "♻️",
+    "E-Waste": "⚡",
+    "Trash": "🗑️"
+  };
+
+  // Show final result
+  const resultDiv = document.createElement("div");
+  resultDiv.style.marginTop = "15px";
+  resultDiv.style.fontWeight = "bold";
+  resultDiv.style.fontSize = "18px";
+  resultDiv.style.textAlign = "center";
+  resultDiv.style.color = "#2563eb";
+
+  const icon = icons[highest.className] || "✅";
+  resultDiv.innerText = `${icon} Detected Category: ${highest.className}`;
+  outDiv.appendChild(resultDiv);
 }
 
 // Switch UI modes
